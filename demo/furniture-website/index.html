@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namuna Furniture Works: wholesale furniture catalogue</title>
+<meta name="description" content="Chairs, sofas, tables, beds and storage for shops, offices and hotels. See sizes and finishes, then send your list on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317463a'/%3E%3Cpath d='M10 6v20M22 14v12M10 16h12' stroke='%23ffc23d' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#catalogue">Skip to catalogue</a>
+<p class="demo-strip" id="demoStrip" hidden>Demo website. The company and products are samples.</p>
+
+<header class="top">
+  <a class="brand" href="#top" data-site="name">Namuna Furniture Works</a>
+  <nav aria-label="Main"><a href="#showroom">3D Showroom</a><a href="#catalogue">Catalogue</a><a href="#order">How to order</a><a href="#contact">Contact</a></nav>
+  <button class="btn list-btn" type="button" id="openList">My list <span id="listCount">0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-pill">Interactive 360° 3D Catalogue · Factory Direct</p>
+      <h1>Furniture for shops, offices and hotels, direct from the factory</h1>
+      <p>Inspect every piece in interactive 3D, check exact sizes in mm, pick your finish, and send your wholesale list on WhatsApp.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#showroom">Explore Real Showroom</a>
+        <a class="btn ghost-light" href="#catalogue">Browse 18 products</a>
+      </div>
+    </div>
+    <div class="lineup" id="lineup"></div>
+  </section>
+
+  <section class="showroom-sec" id="showroom">
+    <div class="wrap">
+      <div class="sr-head">
+        <div>
+          <p class="eyebrow">Interactive Virtual Gallery</p>
+          <h2>Explore our Luxury Showroom Suites</h2>
+          <p class="note">Step through Executive Director Cabins, Presidential Suite, Hotel &amp; Restaurant, Living &amp; Recliner Gallery, and Master Bedroom. Click any pulsing gold pin to inspect real photos, 360° 3D view, finishes &amp; order on WhatsApp.</p>
+        </div>
+      </div>
+      <div class="sr-shell" id="showroomApp"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="catalogue">
+    <h2>Catalogue</h2>
+    <p class="note">All sizes are in millimetres.</p>
+    <div class="tools">
+      <div class="cats" id="cats" role="group" aria-label="Product type"></div>
+      <label class="search"><span class="vh">Search products</span><input id="search" type="search" placeholder="Search name or code" autocomplete="off"></label>
+    </div>
+    <p class="vh" id="resultCount" role="status"></p>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>No product matches this search. <button class="link" type="button" id="clearSearch">Show all products</button></p>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <h2>How to order</h2>
+      <ol>
+        <li><h3>Make your list</h3><p>Open a product, choose the finish and quantity, and add it.</p></li>
+        <li><h3>Send it on WhatsApp</h3><p>Your list opens as a ready message. Check it and press send.</p></li>
+        <li><h3>Get your price</h3><p>We reply with the price and delivery date for your quantity.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <h2>Contact</h2>
+    <dl>
+      <div><dt>Phone</dt><dd data-site="phone"></dd></div>
+      <div><dt>Factory</dt><dd data-site="address"></dd></div>
+      <div><dt>Open</dt><dd data-site="hours"></dd></div>
+    </dl>
+    <a class="btn wa" id="askWa" target="_blank" rel="noopener">Ask a question on WhatsApp</a>
+  </section>
+</main>
+
+<footer><span data-site="name"></span></footer>
+
+<dialog id="productDialog" aria-labelledby="pdName">
+  <button class="close" type="button" data-close aria-label="Close">&times;</button>
+  <div class="pd">
+    <div class="pd-left">
+      <div class="view-toggle" id="viewToggle" role="group" aria-label="Preview mode">
+        <button type="button" data-view="photo" aria-pressed="false" hidden>Studio Photo</button>
+        <button type="button" data-view="3d" aria-pressed="true">360° 3D View</button>
+        <button type="button" data-view="2d" aria-pressed="false">Size Drawing</button>
+      </div>
+      <div class="pd-pic" id="pdPic"></div>
+    </div>
+    <form id="pdForm">
+      <p class="code" id="pdCode"></p>
+      <h2 id="pdName"></h2>
+      <p id="pdMaterial"></p>
+      <p class="size" id="pdSize"></p>
+      <fieldset><legend>Finish</legend><div class="finishes" id="pdFinishes"></div></fieldset>
+      <label class="qty">Quantity <input id="pdQty" type="number" inputmode="numeric" step="1" required></label>
+      <p class="note" id="pdMoq"></p>
+      <button class="btn primary" type="submit">Add to my list</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="listDialog" aria-labelledby="ldTitle">
+  <button class="close" type="button" data-close aria-label="Close">&times;</button>
+  <h2 id="ldTitle">My list</h2>
+  <p id="ldEmpty">Your list is empty. Open a product and add it here.</p>
+  <ul id="ldItems"></ul>
+  <a class="btn wa" id="sendWa" target="_blank" rel="noopener">Send list on WhatsApp</a>
+</dialog>
+
+<p class="toast" id="toast" role="status"></p>
+<noscript><p class="wrap">Please turn on JavaScript to see the catalogue.</p></noscript>
+<script src="data.js"></script>
+<script src="drawings.js"></script>
+<script src="viewer3d.js"></script>
+<script src="showroom3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
